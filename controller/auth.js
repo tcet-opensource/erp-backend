@@ -17,7 +17,7 @@ async function login(req, res) {
     res.json({ res: "welcome", user: userDetails });
   } catch (error) {
     logger.error("Error while login", error);
-    if (error.name === "UserDoesNotExist" || err.name === "InvalidPassword") {
+    if (error.name === "UserDoesNotExist" || error.name === "InvalidPassword") {
       return res.status(401).json({
         err: "Incorrect username or password",
       });
