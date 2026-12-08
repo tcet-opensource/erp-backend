@@ -1,12 +1,7 @@
 import Application from "#models/application";
 import databaseError from "#error/database";
 
-export async function addNewApplication(
-  ERPID,
-  type,
-  data,
-  collection,
-) {
+export async function addNewApplication(ERPID, type, data, collection) {
   const newApplication = await Application.create({
     ERPID,
     type,
@@ -27,7 +22,7 @@ export async function getApplication(filter, limit, page) {
   throw new databaseError.DataNotFoundError("Application");
 }
 
-export async function deleteAppliactionById(applicationId) {
+export async function deleteApplicationById(applicationId) {
   const deleted = await Application.remove({ _id: applicationId });
   if (deleted) {
     return deleted;

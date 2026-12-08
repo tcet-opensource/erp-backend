@@ -32,6 +32,7 @@ import notificationRouter from "#routes/notification";
 import topicRouter from "#routes/topic";
 import courseRouter from "#routes/course";
 import activityBlueprintRouter from "#routes/activityBlueprint";
+import applicationRouter from "#routes/application";
 
 const app = express();
 const currDirName = dirname(fileURLToPath(import.meta.url));
@@ -78,5 +79,6 @@ app.use("/notification", notificationRouter);
 app.use("/topic", topicRouter);
 app.use("/course", courseRouter);
 app.use("/activityBlueprint", activityBlueprintRouter);
+app.use("/application", applicationRouter);
 
 export default app;
