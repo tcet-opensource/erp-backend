@@ -137,5 +137,12 @@ describe("Course API", () => {
       expect(response.status).toBe(200);
       expect(response.body.res).toMatch(/updated course with id/);
     });
+
+    it("should delete course", async () => {
+      const response = await agent.delete(`/course/delete/${id}`);
+
+      expect(response.status).toBe(200);
+      expect(response.body.res).toMatch(/Course deleted successfully/);
+    });
   });
 });

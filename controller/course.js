@@ -100,9 +100,9 @@ async function getCourse(req, res) {
 }
 
 async function deleteCourse(req, res) {
-  const { courseId } = req.params;
+  const id = req.params.id || req.params.courseId;
   try {
-    await deleteCourseById(courseId);
+    await deleteCourseById(id);
     res.json({ res: "Course deleted successfully" });
   } catch (error) {
     logger.error("Error while deleting", error);
@@ -112,7 +112,9 @@ async function deleteCourse(req, res) {
 }
 
 async function updateCourse(req, res) {
-  const { id, ...data } = req.body;
+  const { id: paramId } = req.params;
+  const { id: bodyId, ...data } = req.body;
+  const id = paramId || bodyId;
   try {
     await updateCourseById(id, data);
     res.json({ res: `updated course with id ${id}` });

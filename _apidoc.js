@@ -1882,4 +1882,181 @@
  *
  */
 
-// TODO ADD COURSE ENDPOINT APIDOCS
+// ------------------------------------------------------------------------------------------
+// Course.
+// ------------------------------------------------------------------------------------------
+
+/**
+ * @api {post} /course/create Add Course
+ * @apiName AddCourse
+ * @apiGroup Course
+ * @apiDescription Create a new course entry.
+ *
+ * @apiBody {String} name Name of the course.
+ * @apiBody {String} code Course code.
+ * @apiBody {Number} [theoryHours] Theory hours per week.
+ * @apiBody {Number} [tutorialHours] Tutorial hours per week.
+ * @apiBody {Number} [practicalHours] Practical hours per week.
+ * @apiBody {Number} [ISAMarks] Internal Semester Assessment marks.
+ * @apiBody {Number} [ESEMarks] End Semester Examination marks.
+ * @apiBody {Number} [tutorialMarks] Tutorial marks.
+ * @apiBody {Number} [practicalMarks] Practical marks.
+ * @apiBody {ObjectId} semester ID of the Semester (ObjectId).
+ * @apiBody {ObjectId} [department] ID of the Department (ObjectId).
+ * @apiBody {String="open","professional","core"} subType Course subtype.
+ * @apiBody {String[]} prerequisites List of prerequisites.
+ * @apiBody {String} objective Course objective.
+ * @apiBody {Object[]} [outcomes] Course outcomes containing outcome text and RBTLevel array.
+ * @apiBody {ObjectId[]} [modules] List of Module IDs (ObjectId).
+ * @apiBody {ObjectId[]} [practicals] List of Practical IDs (ObjectId).
+ * @apiBody {ObjectId[]} [tutorials] List of Tutorial IDs (ObjectId).
+ * @apiBody {ObjectId[]} [assignments] List of Assignment IDs (ObjectId).
+ * @apiBody {String[]} reccTextbooks List of recommended textbooks.
+ * @apiBody {String[]} refBooks List of reference books.
+ *
+ * @apiSuccess {String} res Confirmation message for the added course.
+ * @apiSuccess {String} id ID of the created course document.
+ *
+ * @apiError (Error 400) error Invalid ID(s) provided in request body.
+ * @apiError (Error 500) err Error while inserting in DB.
+ */
+
+/**
+ * @api {get} /course/list Get Course List
+ * @apiName GetCourseList
+ * @apiGroup Course
+ * @apiDescription Retrieve a paginated list of courses matching optional filters.
+ *
+ * @apiQuery {Number} [limit=0] Maximum number of records to return.
+ * @apiQuery {Number} [page=1] Page number for pagination.
+ * @apiQuery {String} [name] Filter by course name.
+ * @apiQuery {String} [code] Filter by course code.
+ * @apiQuery {ObjectId} [semester] Filter by Semester ID.
+ * @apiQuery {ObjectId} [department] Filter by Department ID.
+ * @apiQuery {String="open","professional","core"} [subType] Filter by course subtype.
+ *
+ * @apiSuccess {Object} res Paginated course result containing totalPages and data array.
+ * @apiSuccess {Number} res.totalPages Total number of pages.
+ * @apiSuccess {Course[]} res.data Array of filtered course documents.
+ *
+ * @apiError (Error 500) err Error while fetching the data.
+ */
+
+/**
+ * @api {post} /course/update/:id Update Course
+ * @apiName UpdateCourse
+ * @apiGroup Course
+ * @apiDescription Update existing course details by ID.
+ *
+ * @apiParam {String} id The ID of the course document to update.
+ *
+ * @apiBody {String} [name] Name of the course.
+ * @apiBody {String} [code] Course code.
+ * @apiBody {Number} [theoryHours] Theory hours per week.
+ * @apiBody {Number} [tutorialHours] Tutorial hours per week.
+ * @apiBody {Number} [practicalHours] Practical hours per week.
+ * @apiBody {Number} [ISAMarks] Internal Semester Assessment marks.
+ * @apiBody {Number} [ESEMarks] End Semester Examination marks.
+ * @apiBody {Number} [tutorialMarks] Tutorial marks.
+ * @apiBody {Number} [practicalMarks] Practical marks.
+ * @apiBody {ObjectId} [semester] ID of the Semester (ObjectId).
+ * @apiBody {ObjectId} [department] ID of the Department (ObjectId).
+ * @apiBody {String="open","professional","core"} [subType] Course subtype.
+ * @apiBody {String[]} [prerequisites] List of prerequisites.
+ * @apiBody {String} [objective] Course objective.
+ * @apiBody {Object[]} [outcomes] Course outcomes.
+ * @apiBody {ObjectId[]} [modules] List of Module IDs (ObjectId).
+ * @apiBody {ObjectId[]} [practicals] List of Practical IDs (ObjectId).
+ * @apiBody {ObjectId[]} [tutorials] List of Tutorial IDs (ObjectId).
+ * @apiBody {ObjectId[]} [assignments] List of Assignment IDs (ObjectId).
+ * @apiBody {String[]} [reccTextbooks] List of recommended textbooks.
+ * @apiBody {String[]} [refBooks] List of reference books.
+ *
+ * @apiSuccess {String} res Confirmation message with updated course ID.
+ *
+ * @apiError (Error 500) err Error while updating in DB.
+ */
+
+/**
+ * @api {delete} /course/delete/:id Delete Course
+ * @apiName DeleteCourse
+ * @apiGroup Course
+ * @apiDescription Delete a course document by ID.
+ *
+ * @apiParam {String} id The ID of the course document to delete.
+ *
+ * @apiSuccess {String} res Course deleted successfully.
+ *
+ * @apiError (Error 500) err Error while deleting from DB.
+ */
+
+// ------------------------------------------------------------------------------------------
+// Application (Requests).
+// ------------------------------------------------------------------------------------------
+
+/**
+ * @api {post} /application/add Add Application Request
+ * @apiName AddApplication
+ * @apiGroup Application
+ * @apiDescription Create a new application request to insert, update, or delete data in a collection.
+ *
+ * @apiBody {String} ERPID ERP ID of the user submitting the request.
+ * @apiBody {String="insert","update","delete"} type Operation type requested.
+ * @apiBody {ObjectId} data ObjectId reference to the request payload data.
+ * @apiBody {String} collection Target collection name for the request.
+ *
+ * @apiSuccess {String} res Confirmation message containing the requester ERPID.
+ * @apiSuccess {String} id ID of the created application document.
+ *
+ * @apiError (Error 500) err Error while inserting in DB.
+ */
+
+/**
+ * @api {get} /application/list Get Application Requests
+ * @apiName GetApplicationList
+ * @apiGroup Application
+ * @apiDescription Retrieve a paginated list of application requests matching optional filters.
+ *
+ * @apiQuery {Number} [limit=0] Maximum number of records to return.
+ * @apiQuery {Number} [page=1] Page number for pagination.
+ * @apiQuery {String} [ERPID] Filter by requester ERPID.
+ * @apiQuery {String="insert","update","delete"} [type] Filter by operation type.
+ * @apiQuery {String} [collection] Filter by target collection name.
+ *
+ * @apiSuccess {Object} res Paginated application result containing totalPages and data array.
+ * @apiSuccess {Number} res.totalPages Total number of pages.
+ * @apiSuccess {Application[]} res.data Array of filtered application documents.
+ *
+ * @apiError (Error 500) err Error while fetching the data.
+ */
+
+/**
+ * @api {post} /application/update/:id Update Application Request
+ * @apiName UpdateApplication
+ * @apiGroup Application
+ * @apiDescription Update an existing application request by ID.
+ *
+ * @apiParam {String} id The ID of the application document to update.
+ *
+ * @apiBody {String} [ERPID] ERP ID of the user submitting the request.
+ * @apiBody {String="insert","update","delete"} [type] Operation type requested.
+ * @apiBody {ObjectId} [data] ObjectId reference to the request payload data.
+ * @apiBody {String} [collection] Target collection name for the request.
+ *
+ * @apiSuccess {String} res Confirmation message with updated application ID.
+ *
+ * @apiError (Error 500) err Error while inserting in DB.
+ */
+
+/**
+ * @api {delete} /application/delete/:id Delete Application Request
+ * @apiName DeleteApplication
+ * @apiGroup Application
+ * @apiDescription Delete an application request by ID.
+ *
+ * @apiParam {String} id The ID of the application document to delete.
+ *
+ * @apiSuccess {String} res Application deleted successfully.
+ *
+ * @apiError (Error 500) err Error while deleting from DB.
+ */
