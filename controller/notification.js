@@ -5,10 +5,37 @@ import {
   updateNotificationById,
 } from "#services/notification";
 import { logger } from "#util";
+import { isEntityIdValid } from "#middleware/entityIdValidation";
+import User from "#models/user";
+
+const objectIdPattern = /^[\da-f]{24}$/i;
+
+async function areUserIdsValid(ids) {
+  const userIds = Array.isArray(ids) ? ids : [ids];
+  if (
+    !userIds.every((id) => typeof id === "string" && objectIdPattern.test(id))
+  ) {
+    return false;
+  }
+
+  const uniqueUserIds = [...new Set(userIds.map((id) => id.toLowerCase()))];
+  return uniqueUserIds.length === 0 || isEntityIdValid(uniqueUserIds, User);
+}
 
 async function addNotification(req, res) {
   const { data, title, type, from, filter } = req.body;
   try {
+    const isFromValid =
+      typeof from === "string" && (await areUserIdsValid(from));
+    const isFilterValid =
+      filter === undefined ||
+      filter === null ||
+      (await areUserIdsValid(filter));
+
+    if (!isFromValid || !isFilterValid) {
+      return res.status(400).json({ error: "Invalid ID(s)" });
+    }
+
     const newNotification = await createNotification({
       data,
       title,
@@ -16,14 +43,13 @@ async function addNotification(req, res) {
       from,
       filter,
     });
-    res.json({
+    return res.json({
       res: `Added notification with ID: ${newNotification.id}`,
       id: newNotification.id,
     });
   } catch (error) {
     logger.error("Error while inserting", error);
-    res.status(500);
-    res.json({ error: "Error while inserting in DB" });
+    return res.status(500).json({ error: "Error while inserting in DB" });
   }
 }
 
